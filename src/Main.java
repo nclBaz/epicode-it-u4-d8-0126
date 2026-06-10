@@ -1,8 +1,12 @@
+import com.github.javafaker.Faker;
+import entities.User;
 import functional_interfaces.StringModifier;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public class Main {
@@ -54,8 +58,48 @@ public class Main {
 			return integers;
 		};
 
-		System.out.println(random100IntListSupplier.get());
-		System.out.println(random100IntListSupplier.get());
+		Supplier<List<User>> randomUserSupplier = () -> {
+			ArrayList<User> users = new ArrayList<>();
+
+			Random random = new Random();
+
+			Faker faker = new Faker(Locale.ITALIAN);
+
+			for (int i = 0; i < 100; i++) {
+				users.add(new User(faker.lordOfTheRings().character(), faker.name().lastName(), random.nextInt(0, 100)));
+			}
+			return users;
+		};
+
+		List<User> randomUsers = randomUserSupplier.get();
+
+//		randomUsers.forEach(user -> System.out.println(user));
+//		randomUsers.forEach(System.out::println); // Questa versione è ancora più concisa della riga precedente
+
+		// ******************************************** PREDICATES ************************************************************
+		Predicate<Integer> isPositive = num -> num > 0;
+		Predicate<Integer> isLessThan100 = num -> num < 100;
+
+//		System.out.println(isPositive.test(40));
+//		System.out.println(isLessThan100.test(40));
+//
+//		System.out.println(isPositive.or(isLessThan100).test(200));
+
+		Predicate<User> isAdult = user -> user.getAge() >= 18;
+
+//		randomUsers.forEach(user -> {
+//			if (isAdult.test(user)) System.out.println("L'utente " + user + " è maggiorenne");
+//			else System.out.println("L'utente " + user + " è minorenne");
+//		});
+
+
+		System.out.println("******************************* REMOVE IF ********************************");
+		randomUsers.removeIf(user -> user.getAge() >= 18); // Rimuove tutti quelli che passano il test (tutti i maggiorenni) dalla lista (non ne crea una nuova)
+		// randomUsers.removeIf(isAdult); // se ho già definito un Predicate (isAdult) in precedenza posso riutilizzarlo qua
+
+
+		randomUsers.forEach(user -> System.out.println(user));
+
 
 	}
 }

@@ -130,5 +130,36 @@ public class Main {
 				.map(user -> user.getName() + " - " + user.getAge()) // da qua ottengo uno Stream<String>
 				.forEach(cognomeEtà -> System.out.println(cognomeEtà));
 
+
+		// ******************************************************* STREAMS - OPERAZIONI TERMINALI *********************************************************
+		// Questi metodi ci consento di "convertire" lo stream in un booleano (matching), oppure in un valore singolo (reduction), oppure in
+		// list,set, map ecc (collection)
+
+
+		System.out.println("----------------------------------------------- ANYMATCH & ALLMATCH -------------------------------------------------------------");
+
+		if (randomUsers.stream().anyMatch(user -> user.getAge() < 18)) System.out.println("Almeno uno della lista è minorenne");
+		else System.out.println("Sono tutti maggiorenni");
+
+		if (randomUsers.stream().allMatch(user -> user.getAge() < 18)) System.out.println("Sono tutti minorenni");
+		else System.out.println("C'è almeno un minorenne");
+
+
+		System.out.println("----------------------------------------------- REDUCE -------------------------------------------------------------");
+
+		int sommaEtà = randomUsers.stream()
+				.filter(user -> user.getAge() < 18)
+				.map(user -> user.getAge())
+				.reduce(0, (partialSum, currentAge) -> partialSum + currentAge);
+		System.out.println("La somma totale delle età è: " + sommaEtà);
+
+		System.out.println("----------------------------------------------- TO LIST -------------------------------------------------------------");
+
+		List<User> minorenniList = randomUsers.stream().filter(user -> user.getAge() < 18).toList();
+		System.out.println(minorenniList);
+
+		List<String> nomiMinorenniList = randomUsers.stream().filter(user -> user.getAge() < 18).map(user -> user.getName()).toList();
+		System.out.println(nomiMinorenniList);
+
 	}
 }

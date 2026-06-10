@@ -2,6 +2,8 @@ import com.github.javafaker.Faker;
 import entities.User;
 import functional_interfaces.StringModifier;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -160,6 +162,26 @@ public class Main {
 
 		List<String> nomiMinorenniList = randomUsers.stream().filter(user -> user.getAge() < 18).map(user -> user.getName()).toList();
 		System.out.println(nomiMinorenniList);
+
+		// ******************************************************** DATE IN JAVA *******************************************************
+		LocalDate today = LocalDate.now();
+		System.out.println(today);
+
+		LocalDateTime todayTime = LocalDateTime.now();
+		System.out.println(todayTime);
+
+		LocalDate tomorrow = today.plusDays(1);
+		System.out.println(tomorrow);
+
+		LocalDate todayLastYear = today.minusYears(1);
+		System.out.println(todayLastYear);
+
+		System.out.println(todayLastYear.isAfter(today));
+
+		System.out.println(todayLastYear.isLeapYear());
+
+		LocalDate customDate = LocalDate.of(1990, 3, 8);
+		System.out.println(customDate);
 
 	}
 }

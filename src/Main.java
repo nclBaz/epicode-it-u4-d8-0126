@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public class Main {
 
@@ -94,12 +95,40 @@ public class Main {
 
 
 		System.out.println("******************************* REMOVE IF ********************************");
-		randomUsers.removeIf(user -> user.getAge() >= 18); // Rimuove tutti quelli che passano il test (tutti i maggiorenni) dalla lista (non ne crea una nuova)
+//		randomUsers.removeIf(user -> user.getAge() >= 18); // Rimuove tutti quelli che passano il test (tutti i maggiorenni) dalla lista (non ne crea una nuova)
 		// randomUsers.removeIf(isAdult); // se ho già definito un Predicate (isAdult) in precedenza posso riutilizzarlo qua
 
 
-		randomUsers.forEach(user -> System.out.println(user));
+//		randomUsers.forEach(user -> System.out.println(user));
 
+
+		// ******************************************************* STREAMS - OPERAZIONI INTERMEDIE *********************************************************
+
+		// Le operazioni intermedie restituiscono SEMPRE UNO STREAM, non una nuova lista (come in js un nuovo array), questo serve per poter
+		// concatenare N operazioni intermedie una dopo l'altra
+
+		System.out.println("----------------------------------------------- FILTER -------------------------------------------------------------");
+		// Il FILTER prende come parametro una LAMBDA DI TIPO PREDICATE (quindi deve tornare BOOLEAN)
+		// Essendo un'operazione INTERMEDIA non mi tornerà una nuova Lista di User ma mi tornerà uno Stream<User>
+//		Stream<User> filteredStream = randomUsers.stream().filter(user -> user.getAge() < 18);
+
+//		filteredStream.forEach(user -> System.out.println(user)); // Stampare il contenuto di uno Stream si può fare comodamente con un .forEach()
+		// però comunque non stiamo ottenendo una List
+
+		randomUsers.stream().filter(user -> user.getAge() < 18 && user.getName().equals("Aragorn")).forEach(user -> System.out.println(user)); // equivalente a sopra ma
+		// con i metodi concatenati uno dopo l'altro
+
+
+		System.out.println("----------------------------------------------- MAP -------------------------------------------------------------");
+		Stream<String> nomiCognomi = randomUsers.stream().map(user -> user.getName() + " " + user.getSurname() + " " + user.getAge());
+		nomiCognomi.forEach(nomeCompleto -> System.out.println(nomeCompleto));
+
+
+		System.out.println("----------------------------------------------- FILTER & MAP -------------------------------------------------------------");
+		randomUsers.stream()
+				.filter(user -> user.getAge() < 18) // da qua ottengo uno Stream<User>
+				.map(user -> user.getName() + " - " + user.getAge()) // da qua ottengo uno Stream<String>
+				.forEach(cognomeEtà -> System.out.println(cognomeEtà));
 
 	}
 }
